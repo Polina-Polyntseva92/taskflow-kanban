@@ -41,7 +41,7 @@ export const fetchTasks = createAsyncThunk<Task[], void, { rejectValue: string }
   }
 );
 
-export const addTasks = createAsyncThunk<Task, CreateTaskDto, { rejectValue: string }>(
+export const addTask = createAsyncThunk<Task, CreateTaskDto, { rejectValue: string }>(
   'tasks/addTask',
   async (dto, { rejectWithValue }) => {
     try {
@@ -93,7 +93,7 @@ const tasksSlise = createSlice({
     setAssigneeFilter(state, action: PayloadAction<string>) {
       state.filters.assignee = action.payload;
     },
-    resetFilter(state) {
+    resetFilters(state) {
       state.filters = initialFilters;
     },
     optimisticMoveTask(state, action: PayloadAction<{
@@ -120,7 +120,7 @@ const tasksSlise = createSlice({
         state.loading = false;
         state.error = action.payload ?? 'Произошла ошибка';
       })
-      .addCase(addTasks.fulfilled, (state, action) => {
+      .addCase(addTask.fulfilled, (state, action) => {
         state.items.unshift(action.payload);
       })
       .addCase(editTask.fulfilled, (state, action) => {
@@ -139,7 +139,7 @@ export const {
   setSearchFilter,
   setPriorityFilter,
   setAssigneeFilter,
-  resetFilter,
+  resetFilters,
   optimisticMoveTask
 } = tasksSlise.actions;
 
