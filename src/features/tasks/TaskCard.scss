@@ -6,10 +6,10 @@
   flex-direction: column;
   gap: 8px;
   padding: 12px 14px;
-  box-shadow: var(--shadow-card);
+  background-color: var(--bg-surface);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
-  background-color: var(--bg-surface);
+  box-shadow: var(--shadow-card);
   cursor: grab;
   transition: box-shadow var(--transition-fast), transform var(--transition-fast);
 
@@ -31,11 +31,11 @@
   &__priority {
     display: inline-block;
     padding: 2px 8px;
-    border-radius: var(--radius-sm);
     font-size: 11px;
     font-weight: 60;
     text-transform: uppercase;
     letter-spacing: 0.02em;
+    border-radius: var(--radius-sm);
     
     &--low {
       color: #006644;
@@ -65,10 +65,10 @@
       width: 26px;
       height: 26px;
       padding: 0;
+      color: var(--text-secondary);
+      background-color: transparent;
       border: none;
       border-radius: var(--radius-sm);
-      background-color: transparent;
-      color: var(--text-secondary);
       cursor: pointer;
       transition: background-color var(--transition-fast), color var(--transition-fast);
 
@@ -110,9 +110,9 @@
     gap: 8px;
     margin-top: 8px;
     padding-top: 8px;
-    border-top: 1px solid var(--bg-hover);
     color: var(--text-secondary);
     font-size: 12px;
+    border-top: 1px solid var(--bg-hover);
   }
 
   &__meta {
