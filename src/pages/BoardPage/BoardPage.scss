@@ -1,0 +1,47 @@
+@use '../../styles/mixins' as *;
+
+.board-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  &__toolbar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  &__columns {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    align-items: start;
+
+    @include tablet {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__loading, &__error {
+    padding: 24px;
+    text-align: center;
+    color: var(--text-secondary);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+  }
+
+  &__error {
+    color: var(--color-danger);
+    border-color: var(--color-danger);
+  }
+}
