@@ -7,7 +7,7 @@ type ButtonSize = 'sm' | 'md';
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;
   size?: ButtonSize;
-  isLoading?: false;
+  isLoading?: boolean;
   children: ReactNode;
 };
 
