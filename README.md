@@ -1,75 +1,66 @@
-# React + TypeScript + Vite
+# TaskFlow — Kanban-доска с аналитикой задач
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+SPA-приложение для управления задачами по методологии Kanban с поддержкой Drag-and-Drop, многокритериальной фильтрацией, валидацией форм и дашбордом аналитики.
 
-Currently, two official plugins are available:
+## Ключевая функциональность
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+* **Kanban-доска (`/`):** распределение задач по трём колонкам статусов (*«Очередь»*, *«В работе»*, *«Готово»*).
+* **Нативный Drag-and-Drop:** перетаскивание карточек между колонками с визуальной подсветкой зоны сброса и мгновенным обновлением интерфейса (Optimistic UI).
+* **Управление задачами (CRUD):** создание, редактирование и удаление задач через доступное модальное окно с валидацией полей.
+* **Поиск и фильтрация:** мгновенный поиск по названию и описанию, фильтрация по приоритету и исполнителю, сброс активных фильтров.
+* **Аналитика проекта (`/analytics`):** подсчёт общего числа задач, распределения по статусам, задач с высоким приоритетом и прогресс-бар выполнения.
+* **Персистентность данных:** имитация асинхронного REST API с сохранением состояния в `localStorage`.
 
-## React Compiler
+## Стек технологий
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+* **Core:** React 19, TypeScript
+* **State Management:** Redux Toolkit (`createSlice`, `createAsyncThunk`, `createSelector`)
+* **Routing:** React Router v7
+* **Styling:** SCSS (дизайн-токены через CSS Custom Properties, миксины, адаптивная сетка, методология БЭМ)
+* **Icons:** Lucide React
+* **Testing:** Jest, React Testing Library, User Event
+* **Build Tool:** Vite
 
-## Expanding the ESLint configuration
+## Архитектурные решения и оптимизация
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+* **Модульная структура:** бизнес-логика и UI разделены по доменным фичам (`src/features/tasks`) и переиспользуемым примитивам (`src/components`), изолированным от глобального стора.
+* **Мемоизация вычислений и рендеринга:**
+  * `createSelector` кэширует результаты фильтрации задач, список уникальных исполнителей и агрегацию аналитики.
+  * `React.memo` на компоненте `TaskCard` в связке с `useCallback` предотвращает лишние перерисовки карточек при изменении фильтров или открытии модальных окон.
+* **Доступность (`a11y`):**
+  * Модальное окно поддерживает закрытие по клавише `Escape`, блокировку прокрутки фона и атрибуты `role="dialog"`, `aria-modal="true"`, `aria-labelledby`.
+  * Форма связана с подписями через `useId()`, оснащена `aria-invalid`, `aria-describedby` и `role="alert"` для ошибок валидации.
+  * Семантическая разметка (`<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<ul>`/`<li>`) и поддержка навигации с клавиатуры (`:focus-visible`).
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Структура проекта
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```text
+src/
+├── api/             # Имитация REST API с задержкой и хранением в localStorage
+├── components/      # Переиспользуемые UI-компоненты (Button, Modal, Header)
+├── features/tasks/  # Бизнес-фича задач: Redux-слайс, селекторы, карточка, колонка, фильтры, форма и тесты
+├── pages/           # Страницы приложения (BoardPage, AnalyticsPage)
+├── store/           # Конфигурация Redux Store и типизированные хуки
+├── styles/          # Глобальные SCSS-переменные, миксины и сброс стилей
+├── types/           # Общие TypeScript-интерфейсы и DTO
+└── utils/           # Чистые функции валидации форм
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Локальный запуск
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+1. Клонировать репозиторий и установить зависимости:
+   ```bash
+   git clone https://github.com
+   cd taskflow-kanban
+   npm install
+   ```
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+2. Запустить сервер для разработки:
+   ```bash
+   npm run dev
+   ```
 
-```
+3. Запустить unit- и компонентные тесты:
+   ```bash
+   npm test
+   ```
