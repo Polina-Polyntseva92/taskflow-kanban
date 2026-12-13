@@ -17,6 +17,7 @@ module.exports = {
           module: 'CommonJS',
           target: 'ES2020',
           strict: true,
+          types: ['vite/client', 'jest', '@testing-library/jest-dom', 'node'],
         },
       },
     ],
