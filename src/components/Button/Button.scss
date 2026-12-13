@@ -6,10 +6,11 @@
   justify-content: center;
   align-items: center;
   gap: 8px;
-  border: 1px solid transparent;
-  border-radius: var(--radius-md);
+  padding: 6px;
   font-weight: 500;
   line-height: 1.2;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
   cursor: pointer;
   transition: 
     background-color var(--transition-fast),

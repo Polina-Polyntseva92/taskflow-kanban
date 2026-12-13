@@ -47,16 +47,22 @@
     }
   }
 
-  &__select {
-    padding: 8px 12px;
+ &__select {
+    padding: 8px 4px 8px 12px;
     color: var(--text-primary);
     background-color: var(--bg-surface);
     border: 1px solid var(--border-color);
+    border-right: 8px solid transparent;
     border-radius: var(--radius-md);
+    outline: 1px solid var(--border-color);
+    outline-offset: -1px;
     cursor: pointer;
-    transition: border-color var(--transition-fast);
+    transition: outline-color var(--transition-fast);
 
-    @include focus-ring;
+    &:focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 1px;
+    }
 
     @include mobile {
       flex: 1 1 140px;
